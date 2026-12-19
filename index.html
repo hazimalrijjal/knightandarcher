@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knight &amp; Archer — Architecture &amp; Interiors</title>
+<meta name="description" content="Knight & Archer design studio crafts bespoke residential and commercial architecture. Spaces designed to reflect your vision. London · Dubai · Riyadh.">
+<meta property="og:title" content="Knight & Archer — A Curated Experience">
+<meta property="og:description" content="Bespoke residential and commercial architecture and interiors. London · Dubai · Riyadh.">
+<meta property="og:image" content="https://static.wixstatic.com/media/9b308a_6dbce9078bec42cb9a344655830bb1c7~mv2.jpg/v1/fill/w_1200,h_630,al_c,q_85,enc_auto/og.jpg">
+<meta name="theme-color" content="#f3f1ec">
+<link rel="icon" href="https://static.wixstatic.com/media/9b308a_e471683969cc4553a44825c7955ed591~mv2.png/v1/fill/w_64,h_64,al_c,q_85,enc_auto/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f1ec; --ink:#141414; --mute:#8a867e; --line:rgba(20,20,20,.12); --line-strong:rgba(20,20,20,.35);
+  --accent:#a0764a; --card:#ebe8e1;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --pad:clamp(20px,4vw,56px); --ease:cubic-bezier(.22,.8,.2,1);
+}
+body.plan{ --bg:#14304f; --ink:#eef3f8; --mute:#8fa8c2; --line:rgba(238,243,248,.13); --line-strong:rgba(238,243,248,.45); --accent:#e8c48f; --card:#1a3a5e; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .6s var(--ease),color .6s var(--ease)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+::selection{background:var(--ink);color:var(--bg)}
+
+/* drafting grid */
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);
+  background-size:calc((100vw - 2*var(--pad))/6) 100%;background-position:var(--pad) 0;opacity:.55}
+body.plan .grid-bg{background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:40px 40px,40px 40px;background-position:0 0;opacity:.6}
+main,header,footer{position:relative;z-index:1}
+
+/* preloader */
+.loader{position:fixed;inset:0;background:var(--bg);z-index:100;display:grid;place-items:center;transition:opacity .7s var(--ease),visibility .7s}
+.loader svg{width:140px;height:140px}
+.loader path,.loader rect,.loader line{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.3s var(--ease) forwards}
+.loader line{animation-delay:.35s}
+.loader text{font-family:var(--serif);font-size:22px;fill:var(--ink);opacity:0;animation:fade .5s .9s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+body.ready .loader{opacity:0;visibility:hidden}
+
+/* crosshair cursor */
+.cross{position:fixed;inset:0;pointer-events:none;z-index:90;display:none}
+.cross .h,.cross .v{position:absolute;background:var(--ink);opacity:.1;transition:opacity .3s}
+.cross .h{left:0;right:0;height:1px;top:0}
+.cross .v{top:0;bottom:0;width:1px;left:0}
+.cross .tag{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--mute);white-space:nowrap;transform:translate(12px,10px)}
+.cross.hot .h,.cross.hot .v{opacity:.3}
+@media (pointer:fine){.cross{display:block}}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);transition:background .4s,backdrop-filter .4s,padding .4s}
+header.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px var(--pad);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:34px;height:34px;border-radius:50%;transition:filter .6s}
+body.plan .brand img{filter:invert(1) hue-rotate(180deg) brightness(1.4)}
+.brand span{font-family:var(--serif);font-size:22px;letter-spacing:.01em}
+nav{display:flex;gap:34px;align-items:center}
+nav a{font-size:13px;letter-spacing:.04em;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+nav a:hover::after,nav a.active::after{transform:scaleX(1);transform-origin:left}
+.toggle{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line-strong);padding:7px 12px;border-radius:40px;transition:background .3s,color .3s}
+.toggle:hover{background:var(--ink);color:var(--bg)}
+.toggle i{width:8px;height:8px;border:1px solid currentColor;display:inline-block;transition:background .3s}
+body.plan .toggle i{background:currentColor}
+.burger{display:none;width:34px;height:34px;position:relative}
+.burger span{position:absolute;left:6px;right:6px;height:1px;background:var(--ink);transition:transform .4s var(--ease),top .4s}
+.burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:20px}
+body.menu .burger span:nth-child(1){top:16px;transform:rotate(45deg)}
+body.menu .burger span:nth-child(2){top:16px;transform:rotate(-45deg)}
+
+/* hero */
+.hero{min-height:100svh;padding:120px var(--pad) 40px;display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:end}
+.hero-copy{grid-column:1/7;padding-bottom:20px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,9vw,148px);line-height:.92;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
+body.ready .hero h1 .ln>span{transform:none}
+body.ready .hero h1 .ln:nth-child(2)>span{transition-delay:.12s}
+.hero p.lead{max-width:420px;margin-top:28px;font-size:17px;color:var(--ink);opacity:.82}
+.hero-meta{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.05em;padding:14px 22px;border:1px solid var(--ink);border-radius:60px;transition:background .3s,color .3s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.ghost{border-color:transparent;padding-left:0}
+.btn.ghost:hover{background:none;color:var(--ink)}
+
+.hero-visual{grid-column:7/13;position:relative;height:min(78svh,760px);cursor:none}
+.frame{position:absolute;inset:0;overflow:hidden;background:var(--card)}
+.frame img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.1s var(--ease),transform 2.2s var(--ease),filter .6s}
+.frame img.on{opacity:1;transform:scale(1)}
+body.plan .frame img,body.plan .card img,body.plan .lb img{filter:grayscale(1) contrast(1.1) brightness(.9);mix-blend-mode:luminosity}
+.dim{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--mute);display:flex;align-items:center;gap:10px}
+.dim.top{top:-26px;left:0;right:0}
+.dim.top::before,.dim.top::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+.dim.side{right:-34px;top:0;bottom:0;writing-mode:vertical-rl;}
+.dim.side::before,.dim.side::after{content:"";flex:1;width:1px;background:var(--line-strong)}
+.tick{position:absolute;width:9px;height:9px;border-color:var(--ink);border-style:solid;opacity:.6}
+.tick.a{top:-6px;left:-6px;border-width:1px 0 0 1px}.tick.b{top:-6px;right:-6px;border-width:1px 1px 0 0}
+.tick.c{bottom:-6px;left:-6px;border-width:0 0 1px 1px}.tick.d{bottom:-6px;right:-6px;border-width:0 1px 1px 0}
+.hero-ctrl{position:absolute;left:0;right:0;bottom:-34px;display:flex;justify-content:space-between;align-items:center}
+.bars{display:flex;gap:6px}
+.bars button{width:38px;height:14px;position:relative}
+.bars button::before{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:var(--line-strong)}
+.bars button::after{content:"";position:absolute;left:0;top:6px;height:1px;width:0;background:var(--ink)}
+.bars button.on::after{animation:fill 5.5s linear forwards}
+@keyframes fill{to{width:100%}}
+.vcursor{position:absolute;width:86px;height:86px;border-radius:50%;border:1px solid #fff;color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.1em;pointer-events:none;transform:translate(-50%,-50%) scale(0);transition:transform .35s var(--ease);mix-blend-mode:difference;z-index:3}
+.hero-visual:hover .vcursor{transform:translate(-50%,-50%) scale(1)}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;margin-top:70px;padding:22px 0}
+.marquee .track{display:flex;gap:60px;width:max-content;animation:mq 38s linear infinite}
+.marquee span{font-family:var(--serif);font-size:clamp(28px,3.4vw,46px);white-space:nowrap;display:flex;align-items:center;gap:60px}
+.marquee span::after{content:"";width:10px;height:10px;border:1px solid var(--accent);transform:rotate(45deg)}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(90px,12vw,170px) var(--pad)}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:end;margin-bottom:56px}
+.sec-head .mono{grid-column:1/4}
+.sec-head h2{grid-column:4/11;font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.6vw,84px);line-height:1;letter-spacing:-.015em}
+.sec-head h2 em{font-style:italic;color:var(--accent)}
+
+/* work */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;align-items:center}
+.chip{font-size:12.5px;letter-spacing:.04em;padding:9px 16px;border:1px solid var(--line-strong);border-radius:40px;transition:all .3s var(--ease)}
+.chip sup{font-family:var(--mono);font-size:9px;margin-left:4px;color:var(--mute)}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.on sup{color:var(--bg);opacity:.6}
+.view-sw{margin-left:auto;display:flex;gap:4px}
+.view-sw button{width:34px;height:34px;border:1px solid var(--line-strong);display:grid;place-items:center;transition:all .3s}
+.view-sw button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.view-sw svg{width:14px;height:14px;stroke:currentColor;fill:none}
+
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,28px);row-gap:56px}
+.card{grid-column:span 4;cursor:pointer;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.card:nth-child(5n+1){grid-column:span 5}
+.card:nth-child(5n+2){grid-column:span 4;margin-top:80px}
+.card:nth-child(5n+3){grid-column:span 3;margin-top:160px}
+.card:nth-child(5n+4){grid-column:2/span 4}
+.card:nth-child(5n+5){grid-column:span 5;margin-top:60px}
+.card.hide{display:none}
+.card .ph{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--card)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .6s}
+.card:hover img{transform:scale(1.05)}
+.card .ph::after{content:"View";position:absolute;right:14px;bottom:14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:var(--bg);color:var(--ink);padding:7px 10px;border-radius:30px;opacity:0;transform:translateY(8px);transition:all .4s var(--ease)}
+.card:hover .ph::after{opacity:1;transform:none}
+.card .cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;gap:12px}
+.card h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,32px);line-height:1.1}
+.card .cap .mono{text-align:right}
+.card .idx{font-family:var(--mono);font-size:10px;color:var(--mute);margin-top:4px}
+
+/* list view */
+.grid.list{display:block;border-top:1px solid var(--line)}
+.grid.list .card{display:grid;grid-template-columns:60px 1fr 1fr 1fr;align-items:center;margin:0!important;padding:22px 0;border-bottom:1px solid var(--line);position:relative}
+.grid.list .card .ph{position:fixed;width:260px;aspect-ratio:3/4;pointer-events:none;opacity:0;z-index:40;transform:translate(-50%,-50%) scale(.9);transition:opacity .3s,transform .4s var(--ease);left:var(--mx,50%);top:var(--my,50%)}
+.grid.list .card:hover .ph{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.grid.list .card .ph::after{display:none}
+.grid.list .card .cap,.grid.list .card .cap>div{display:contents}
+.grid.list .m2,.grid.list .typ br{display:none}
+.grid.list .card h3{grid-column:2;font-size:clamp(26px,3vw,44px);transition:transform .4s var(--ease),color .3s}
+.grid.list .card:hover h3{transform:translateX(14px);color:var(--accent)}
+.grid.list .card .idx{grid-column:1;grid-row:1;margin:0}
+.grid.list .card .cap .mono{text-align:right}
+.grid.list .card .cap .mono.loc{grid-column:3;text-align:left}
+.grid.list .card .cap .mono.typ{grid-column:4}
+.mono.loc{display:none}
+.grid.list .mono.loc{display:block}
+
+.more{display:flex;justify-content:center;margin-top:80px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:var(--bg);display:grid;grid-template-columns:1.4fr 1fr;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}
+.lb.open{opacity:1;visibility:visible}
+.lb .lb-img{position:relative;overflow:hidden;background:var(--card)}
+.lb img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s var(--ease),opacity .4s}
+.lb.open img{transform:none}
+.lb .lb-info{padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid var(--line)}
+.lb h3{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5vw,80px);line-height:1;margin:18px 0 30px}
+.lb dl{display:grid;grid-template-columns:110px 1fr;row-gap:14px;border-top:1px solid var(--line);padding-top:24px;font-size:14px}
+.lb dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.lb-nav{display:flex;gap:10px;align-items:center}
+.lb-nav button{width:52px;height:52px;border:1px solid var(--line-strong);border-radius:50%;display:grid;place-items:center;transition:all .3s}
+.lb-nav button:hover{background:var(--ink);color:var(--bg)}
+.lb-close{position:absolute;top:22px;right:22px;z-index:2;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--line-strong);border-radius:30px;background:var(--bg)}
+.lb-close:hover{background:var(--ink);color:var(--bg)}
+.lb .count{font-family:var(--mono);font-size:11px;color:var(--mute);margin-left:auto}
+
+/* studio */
+.statement{font-family:var(--serif);font-size:clamp(34px,4.6vw,70px);line-height:1.08;letter-spacing:-.01em;max-width:16ch;margin-left:calc(100%/12*3)}
+.statement .w{opacity:.15;transition:opacity .4s}
+.statement .w.lit{opacity:1}
+.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-top:110px}
+.col{grid-column:span 3;border-top:1px solid var(--line-strong);padding-top:20px}
+.col:first-child{grid-column:4/span 3}
+.col h4{font-family:var(--serif);font-weight:400;font-size:28px;margin:14px 0 10px}
+.col p{font-size:14.5px;opacity:.8}
+
+.services{margin-top:120px;display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.services .mono{grid-column:1/4;padding-top:28px}
+.acc{grid-column:4/13;border-top:1px solid var(--line-strong)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-item button{width:100%;display:grid;grid-template-columns:70px 1fr 40px;align-items:center;padding:26px 0;text-align:left}
+.acc-item .n{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.acc-item .t{font-family:var(--serif);font-size:clamp(28px,3.4vw,50px);line-height:1;transition:transform .4s var(--ease),color .3s}
+.acc-item button:hover .t{transform:translateX(10px)}
+.acc-item .pm{width:20px;height:20px;position:relative;justify-self:end}
+.acc-item .pm::before,.acc-item .pm::after{content:"";position:absolute;background:var(--ink);left:0;right:0;top:50%;height:1px;transition:transform .4s var(--ease)}
+.acc-item .pm::after{transform:rotate(90deg)}
+.acc-item.open .pm::after{transform:rotate(0)}
+.acc-item.open .t{color:var(--accent)}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.acc-item.open .acc-body{grid-template-rows:1fr}
+.acc-body>div{overflow:hidden}
+.acc-body p{padding:0 40px 30px 70px;max-width:640px;font-size:15px;opacity:.8}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);margin-top:120px;border-top:1px solid var(--line-strong);border-left:1px solid var(--line)}
+.pillar{padding:34px 28px 40px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden;transition:color .5s}
+.pillar::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .6s var(--ease);z-index:-1}
+.pillar:hover{color:var(--bg)}
+.pillar:hover::before{transform:none}
+.pillar:hover .mono{color:var(--bg);opacity:.6}
+.pillar svg{width:44px;height:44px;stroke:currentColor;fill:none;stroke-width:1;margin:26px 0 22px}
+.pillar h4{font-family:var(--serif);font-weight:400;font-size:32px;margin-bottom:8px}
+.pillar p{font-size:14px;opacity:.8}
+
+/* offices */
+.offices{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.office{border:1px solid var(--line-strong);padding:28px;position:relative;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;transition:background .5s,color .5s,border-color .5s;overflow:hidden}
+.office:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.office:hover .mono{color:var(--bg);opacity:.65}
+.office .top{display:flex;justify-content:space-between;align-items:center}
+.status{display:flex;gap:8px;align-items:center}
+.status i{width:7px;height:7px;border-radius:50%;background:#9a9a9a}
+.status.open i{background:#4caf6a;box-shadow:0 0 0 0 rgba(76,175,106,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(76,175,106,0)}100%{box-shadow:0 0 0 0 rgba(76,175,106,0)}}
+.office h3{font-family:var(--serif);font-weight:400;font-size:clamp(46px,5vw,76px);line-height:1}
+.clock{font-family:var(--mono);font-size:clamp(26px,2.6vw,36px);letter-spacing:.02em;margin-top:6px}
+.clock small{font-size:.45em;opacity:.6;margin-left:6px}
+.office .compass{position:absolute;right:-40px;bottom:-40px;width:200px;height:200px;opacity:.12;transition:transform 1.2s var(--ease),opacity .5s}
+.office:hover .compass{transform:rotate(90deg);opacity:.25}
+.compass circle,.compass line{stroke:currentColor;fill:none;stroke-width:1}
+
+/* contact */
+.contact-wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.contact-side{grid-column:1/5}
+.contact-side a.big{font-family:var(--serif);font-size:clamp(28px,2.8vw,42px);display:inline-block;border-bottom:1px solid var(--line-strong);transition:border-color .3s,color .3s;margin:12px 0 36px;word-break:break-all}
+.contact-side a.big:hover{color:var(--accent);border-color:var(--accent)}
+.contact-side ul{list-style:none;display:grid;gap:10px;margin-top:12px}
+.contact-side li a{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;font-size:14.5px;transition:padding .3s var(--ease)}
+.contact-side li a:hover{padding-left:8px}
+form{grid-column:6/13;display:grid;gap:30px}
+.field{position:relative}
+.field input,.field textarea{width:100%;background:none;border:0;border-bottom:1px solid var(--line-strong);padding:22px 0 12px;font:inherit;font-size:20px;color:var(--ink);outline:none;resize:none;font-family:var(--serif)}
+.field textarea{min-height:110px}
+.field label{position:absolute;left:0;top:22px;font-size:14px;color:var(--mute);pointer-events:none;transition:all .3s var(--ease)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:0;font-size:10.5px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.field::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.field:focus-within::after{transform:scaleX(1)}
+.type-pick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+form .btn{justify-self:start;font-size:14px}
+.note{font-size:12px;color:var(--mute)}
+
+/* footer */
+footer{padding:50px var(--pad) 40px;border-top:1px solid var(--line)}
+.foot-big{font-family:var(--serif);font-size:clamp(64px,15vw,250px);line-height:.85;letter-spacing:-.03em;white-space:nowrap;overflow:hidden}
+.foot-big span{display:inline-block;transition:transform .6s var(--ease)}
+.foot-big:hover span{transform:translateY(-6%)}
+.foot-row{display:flex;justify-content:space-between;align-items:center;margin-top:40px;gap:20px;flex-wrap:wrap}
+.foot-row a:hover{color:var(--ink)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:60;width:0}
+
+/* mobile menu */
+.mnav{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:var(--pad);gap:10px;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease)}
+body.menu .mnav{clip-path:inset(0)}
+.mnav a{font-family:var(--serif);font-size:54px;line-height:1.1}
+.mnav .mono{margin-top:30px}
+
+@media (max-width:980px){
+  nav{display:none}.burger{display:block}
+  .hero{grid-template-columns:1fr;padding-top:100px;gap:60px}
+  .hero-copy,.hero-visual{grid-column:1/-1}
+  .hero-visual{height:50svh;order:-1;margin-top:20px;cursor:default}
+  .dim.side{display:none}
+  .vcursor{display:none}
+  .sec-head .mono,.sec-head h2{grid-column:1/-1}
+  .card,.card:nth-child(n){grid-column:span 6!important;margin-top:0!important}
+  .statement{margin-left:0}
+  .cols{grid-template-columns:1fr 1fr;margin-top:70px}.col,.col:first-child{grid-column:auto}
+  .services .mono,.acc{grid-column:1/-1}
+  .pillars,.offices{grid-template-columns:1fr}
+  .contact-side,form{grid-column:1/-1}
+  .lb{grid-template-columns:1fr;grid-template-rows:55svh 1fr}
+  .lb .lb-info{border-left:0;border-top:1px solid var(--line)}
+  .grid.list .card{grid-template-columns:40px 1fr}
+  .grid.list .card .cap .mono.loc{display:none}
+  .grid.list .card .cap .mono.typ{grid-column:2;text-align:left}
+  .grid.list .card .ph{display:none}
+}
+@media (max-width:560px){
+  .card,.card:nth-child(n){grid-column:1/-1!important}
+  .cols{grid-template-columns:1fr}
+  .acc-item button{grid-template-columns:44px 1fr 30px}
+  .acc-body p{padding-left:44px;padding-right:0}
+  .toggle b{display:none}
+  .lb dl{grid-template-columns:90px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="loader" aria-hidden="true">
+  <svg viewBox="0 0 140 140">
+    <rect x="10" y="10" width="120" height="120"/>
+    <path d="M10 70 H70 V130 M70 70 V10 M70 95 H130"/>
+    <line x1="10" y1="10" x2="70" y2="70"/>
+    <text x="78" y="52">K&amp;A</text>
+  </svg>
+</div>
+<div class="grid-bg"></div>
+<div class="progress" id="progress"></div>
+<div class="cross" id="cross"><div class="h"></div><div class="v"></div><div class="tag"></div></div>
+
+<header id="top">
+  <a href="#" class="brand" aria-label="Knight & Archer home">
+    <img src="https://static.wixstatic.com/media/9b308a_e471683969cc4553a44825c7955ed591~mv2.png/v1/fill/w_96,h_96,al_c,q_85,enc_auto/logo.png" alt="">
+    <span>Knight &amp; Archer</span>
+  </a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#studio">Studio</a>
+    <a href="#offices">Offices</a>
+    <a href="#contact">Contact</a>
+    <button class="toggle" id="planBtn" aria-pressed="false" title="Switch to blueprint view"><i></i><b>Plan view</b></button>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<div class="mnav" id="mnav">
+  <a href="#work">Work</a>
+  <a href="#studio">Studio</a>
+  <a href="#offices">Offices</a>
+  <a href="#contact">Contact</a>
+  <button class="toggle" id="planBtnM" style="align-self:flex-start;margin-top:24px"><i></i>Plan view</button>
+  <p class="mono">London · Dubai · Riyadh</p>
+</div>
+
+<main>
+  <section class="hero" style="padding-bottom:40px">
+    <div class="hero-copy">
+      <p class="mono" style="margin-bottom:26px">Architecture &amp; Interiors — Est. Studio</p>
+      <h1><span class="ln"><span>A curated</span></span><span class="ln"><span><em>experience.</em></span></span></h1>
+      <p class="lead">We create architecture that connects people to space through emotion, purpose and experience — from private homes to commercial environments.</p>
+      <div class="hero-meta">
+        <a class="btn" href="#work">View projects <span class="arr">→</span></a>
+        <a class="btn ghost" href="#contact">Start a project <span class="arr">→</span></a>
+      </div>
+    </div>
+    <div class="hero-visual" id="heroVisual">
+      <div class="dim top">W 6000 · London / Dubai / Riyadh</div>
+      <div class="dim side">H 7800</div>
+      <div class="frame" id="frame"></div>
+      <span class="tick a"></span><span class="tick b"></span><span class="tick c"></span><span class="tick d"></span>
+      <div class="vcursor" id="vcursor">NEXT →</div>
+      <div class="hero-ctrl">
+        <span class="mono" id="heroLabel">01 / 03</span>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+  <section id="work">
+    <div class="sec-head rv">
+      <p class="mono">(01) Selected work</p>
+      <h2>Spaces designed to reflect <em>your vision.</em></h2>
+    </div>
+    <div class="filters rv" id="filters">
+      <div class="view-sw" id="viewSw">
+        <button class="on" data-view="grid" aria-label="Grid view"><svg viewBox="0 0 14 14"><rect x=".5" y=".5" width="5" height="5"/><rect x="8.5" y=".5" width="5" height="5"/><rect x=".5" y="8.5" width="5" height="5"/><rect x="8.5" y="8.5" width="5" height="5"/></svg></button>
+        <button data-view="list" aria-label="List view"><svg viewBox="0 0 14 14"><line x1="0" y1="2.5" x2="14" y2="2.5"/><line x1="0" y1="7" x2="14" y2="7"/><line x1="0" y1="11.5" x2="14" y2="11.5"/></svg></button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="studio" style="padding-top:40px">
+    <div class="sec-head rv">
+      <p class="mono">(02) Studio</p>
+      <h2>Beyond the <em>ordinary.</em></h2>
+    </div>
+    <p class="statement" id="statement">Architecture is about emotions, memories and connections — spatial design shaped by psychological insight, for well-being and function.</p>
+
+    <div class="cols">
+      <div class="col rv"><p class="mono">Mission</p><h4>Immersive stories</h4><p>We design spaces that go beyond the ordinary and immerse our clients in stories — whether we work together in person or remotely. The customer experience is at the centre of everything we do.</p></div>
+      <div class="col rv"><p class="mono">Philosophy</p><h4>Space &amp; mind</h4><p>Our architecture combines spatial design with psychological insight to support well-being and function, creating places people feel as much as they see.</p></div>
+      <div class="col rv"><p class="mono">Approach</p><h4>Close collaboration</h4><p>In person or through virtual consultations, we work closely with each client to capture their dreams and values — combining technology, sustainability and high quality.</p></div>
+    </div>
+
+    <div class="services">
+      <p class="mono rv">Services</p>
+      <div class="acc rv" id="acc">
+        <div class="acc-item open"><button><span class="n">A-01</span><span class="t">Architecture</span><span class="pm"></span></button><div class="acc-body"><div><p>Bespoke residential and commercial architecture — from concept to completion, shaped around how people will live, work and gather in the space.</p></div></div></div>
+        <div class="acc-item"><button><span class="n">A-02</span><span class="t">Interior design</span><span class="pm"></span></button><div class="acc-body"><div><p>Residential and commercial interiors: villas, apartments, lounges, retail flagships and food &amp; beverage spaces with a distinct, curated character.</p></div></div></div>
+        <div class="acc-item"><button><span class="n">A-03</span><span class="t">Space planning</span><span class="pm"></span></button><div class="acc-body"><div><p>Layouts that balance flow, function and feeling — making every square metre work for the people who use it.</p></div></div></div>
+        <div class="acc-item"><button><span class="n">A-04</span><span class="t">Furniture selection</span><span class="pm"></span></button><div class="acc-body"><div><p>Curated furniture, lighting and finishes that complete the story of each space, down to the last detail.</p></div></div></div>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar rv"><p class="mono">P-01</p><svg viewBox="0 0 44 44"><rect x="6" y="10" width="32" height="22"/><line x1="16" y1="38" x2="28" y2="38"/><line x1="22" y1="32" x2="22" y2="38"/><path d="M14 25 L20 18 L25 22 L31 15"/></svg><h4>Technology</h4><p>Digital tools and virtual consultations that let clients see, refine and approve their space from anywhere.</p></div>
+      <div class="pillar rv"><p class="mono">P-02</p><svg viewBox="0 0 44 44"><path d="M22 38 C10 30 8 18 14 8 C24 10 34 18 30 30 C28 34 25 36 22 38 Z"/><line x1="22" y1="38" x2="18" y2="16"/></svg><h4>Sustainability</h4><p>Considered materials and lasting design decisions that respect both people and place.</p></div>
+      <div class="pillar rv"><p class="mono">P-03</p><svg viewBox="0 0 44 44"><path d="M22 6 L38 22 L22 38 L6 22 Z"/><path d="M22 14 L30 22 L22 30 L14 22 Z"/></svg><h4>Quality</h4><p>A curated experience from the first sketch to the final detail, with craftsmanship at every scale.</p></div>
+    </div>
+  </section>
+
+  <section id="offices" style="padding-top:40px">
+    <div class="sec-head rv">
+      <p class="mono">(03) Offices</p>
+      <h2>Three cities, <em>one studio.</em></h2>
+    </div>
+    <div class="offices" id="officeList"></div>
+  </section>
+
+  <section id="contact" style="padding-top:40px">
+    <div class="sec-head rv">
+      <p class="mono">(04) Contact</p>
+      <h2>Let's design something <em>together.</em></h2>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-side rv">
+        <p class="mono">Email</p>
+        <a class="big" href="mailto:info@knightandarcher.com">info@knightandarcher.com</a>
+        <p class="mono">Direct</p>
+        <ul>
+          <li><a href="tel:+447376175710"><span>+44 737 617 5710</span><span class="mono">UK</span></a></li>
+          <li><a href="tel:+971501675207"><span>+971 50 167 5207</span><span class="mono">UAE</span></a></li>
+          <li><a href="https://www.instagram.com/knightandarcher" target="_blank" rel="noopener"><span>Instagram</span><span class="mono">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/company/knightandarcher/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="mono">↗</span></a></li>
+        </ul>
+      </div>
+      <form id="form" class="rv" novalidate>
+        <div>
+          <p class="mono">Project type</p>
+          <div class="type-pick" id="typePick">
+            <button type="button" class="chip on">Residential</button>
+            <button type="button" class="chip">Commercial</button>
+            <button type="button" class="chip">Hospitality / F&amp;B</button>
+            <button type="button" class="chip">Retail</button>
+            <button type="button" class="chip">Interiors only</button>
+          </div>
+        </div>
+        <div class="field"><input id="fName" placeholder=" " required><label for="fName">Your name</label></div>
+        <div class="field"><input id="fEmail" type="email" placeholder=" " required><label for="fEmail">Email address</label></div>
+        <div class="field"><input id="fLoc" placeholder=" "><label for="fLoc">Project location</label></div>
+        <div class="field"><textarea id="fMsg" placeholder=" "></textarea><label for="fMsg">Tell us about your space</label></div>
+        <button class="btn" type="submit">Send enquiry <span class="arr">→</span></button>
+        <p class="note" id="formNote">Opens your email app with your enquiry ready to send.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-big" aria-hidden="true"><span>Knight</span> <span style="font-style:italic;color:var(--accent)">&amp;</span> <span>Archer</span></div>
+  <div class="foot-row">
+    <p class="mono">© <span id="yr"></span> Knight &amp; Archer · London · Dubai · Riyadh</p>
+    <a class="mono" href="#top" id="toTop">Back to top ↑</a>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Project viewer">
+  <button class="lb-close" id="lbClose">Close ✕</button>
+  <div class="lb-img"><img id="lbImg" alt=""></div>
+  <div class="lb-info">
+    <div>
+      <p class="mono" id="lbIdx"></p>
+      <h3 id="lbTitle"></h3>
+      <dl>
+        <dt>Location</dt><dd id="lbLoc"></dd>
+        <dt>Typology</dt><dd id="lbType"></dd>
+      </dl>
+      <a class="btn" href="#contact" id="lbEnq" style="margin-top:36px">Enquire about a similar project <span class="arr">→</span></a>
+    </div>
+    <div class="lb-nav">
+      <button id="lbPrev" aria-label="Previous project">←</button>
+      <button id="lbNext" aria-label="Next project">→</button>
+      <span class="count" id="lbCount"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const W = (id, ext, w, h) => `https://static.wixstatic.com/media/9b308a_${id}~mv2.${ext}/v1/fill/w_${w},h_${h},al_c,q_85,enc_auto/9b308a_${id}~mv2.${ext}`;
+
+  const projects = [
+    {name:"Palm residence", loc:"Dubai, UAE", type:"Residential", cat:"residential", id:"3bd9158855764bea82924d41f9c6edba", ext:"jpg"},
+    {name:"Mirage stays", loc:"Dubai, UAE", type:"Residential", cat:"residential", id:"54860c70347c4f6d8b2ce10e1e7246c7", ext:"jpg"},
+    {name:"Edami bakery", loc:"London, UK", type:"Food & beverage", cat:"commercial", id:"d04fbba386064feb893d3ef33c3d322f", ext:"jpg"},
+    {name:"DET lounge", loc:"Dubai, UAE", type:"Service centre", cat:"commercial", id:"02519336fb9642c8b7a511267d541e34", ext:"jpg"},
+    {name:"Fragrance concept store", loc:"Dubai, UAE", type:"Retail flagship", cat:"commercial", id:"ed5af3383c164cd8ac89485bdfe99aa8", ext:"jpeg"},
+    {name:"Meydan avenue", loc:"Dubai, UAE", type:"Residential", cat:"residential", id:"b2fc2f700fa140318ea8f73cc3e78084", ext:"jpg"},
+    {name:"Blades villa", loc:"Dubai, UAE", type:"Residential", cat:"residential", id:"c7b2ef896df447559e5e303f2d8a8924", ext:"jpg"}
+  ];
+  const heroImgs = [
+    {id:"6dbce9078bec42cb9a344655830bb1c7", ext:"jpg"},
+    {id:"396cea95051743b3ae062e8376072821", ext:"jpg"},
+    {id:"dcf36f05738a45afa2a68b71e22d0b17", ext:"jpg"}
+  ];
+  const pad = n => String(n).padStart(2,"0");
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+
+  /* loader */
+  window.addEventListener("load", () => setTimeout(() => document.body.classList.add("ready"), 900));
+  setTimeout(() => document.body.classList.add("ready"), 3500);
+  $("#yr").textContent = new Date().getFullYear();
+
+  /* plan (blueprint) mode */
+  const setPlan = on => {
+    document.body.classList.toggle("plan", on);
+    $("#planBtn").setAttribute("aria-pressed", on);
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", on ? "#14304f" : "#f3f1ec");
+    try { localStorage.setItem("ka-plan", on ? "1" : "0"); } catch(e) {}
+  };
+  try { if (localStorage.getItem("ka-plan") === "1") setPlan(true); } catch(e) {}
+  ["#planBtn","#planBtnM"].forEach(s => $(s).addEventListener("click", () => setPlan(!document.body.classList.contains("plan"))));
+
+  /* mobile menu */
+  $("#burger").addEventListener("click", () => document.body.classList.toggle("menu"));
+  $$("#mnav a").forEach(a => a.addEventListener("click", () => document.body.classList.remove("menu")));
+
+  /* hero slideshow */
+  const frame = $("#frame"), bars = $("#bars");
+  heroImgs.forEach((h,i) => {
+    const img = new Image(); img.src = W(h.id,h.ext,1100,1400); img.alt = "Knight & Archer interior"; if(!i) img.className="on";
+    frame.appendChild(img);
+    const b = document.createElement("button"); b.setAttribute("aria-label","Image "+(i+1)); if(!i) b.className="on";
+    b.addEventListener("click", e => { e.stopPropagation(); go(i); });
+    bars.appendChild(b);
+  });
+  let cur = 0, timer;
+  function go(i){
+    cur = (i + heroImgs.length) % heroImgs.length;
+    $$("#frame img").forEach((im,k) => im.classList.toggle("on", k===cur));
+    $$("#bars button").forEach((b,k) => { b.classList.remove("on"); void b.offsetWidth; if(k===cur) b.classList.add("on"); });
+    $("#heroLabel").textContent = pad(cur+1) + " / " + pad(heroImgs.length);
+    clearTimeout(timer); timer = setTimeout(() => go(cur+1), 5500);
+  }
+  timer = setTimeout(() => go(1), 5500);
+  const hv = $("#heroVisual"), vc = $("#vcursor");
+  hv.addEventListener("click", () => go(cur+1));
+  hv.addEventListener("mousemove", e => {
+    const r = hv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    vc.style.left = x + "px"; vc.style.top = y + "px";
+    const dx = (x / r.width - .5) * -14, dy = (y / r.height - .5) * -14;
+    $$("#frame img").forEach(im => im.style.translate = dx + "px " + dy + "px");
+  });
+  hv.addEventListener("mouseleave", () => $$("#frame img").forEach(im => im.style.translate = "0 0"));
+
+  /* marquee */
+  const words = ["Architecture","Interior design","Space planning","Furniture selection","Residential","Commercial"];
+  $("#mq").innerHTML = [...words,...words].map(w => `<span>${w}</span>`).join("");
+
+  /* projects grid */
+  const grid = $("#grid");
+  grid.innerHTML = projects.map((p,i) => `
+    <article class="card rv" data-cat="${p.cat}" data-i="${i}" tabindex="0" aria-label="${p.name}, ${p.loc}">
+      <div class="ph"><img loading="lazy" src="${W(p.id,p.ext,700,933)}" alt="${p.name}"></div>
+      <div class="cap">
+        <div><h3>${p.name}</h3><p class="idx">P-${pad(i+1)}</p></div>
+        <p class="mono loc">${p.loc}</p>
+        <p class="mono typ">${p.type}<br><span class="m2">${p.loc}</span></p>
+      </div>
+    </article>`).join("");
+
+  const cats = [["all","All"],["residential","Residential"],["commercial","Commercial"]];
+  const filters = $("#filters");
+  cats.slice().reverse().forEach(([k,label]) => {
+    const n = k==="all" ? projects.length : projects.filter(p=>p.cat===k).length;
+    const b = document.createElement("button"); b.className = "chip" + (k==="all"?" on":""); b.dataset.k = k;
+    b.innerHTML = `${label}<sup>${pad(n)}</sup>`;
+    filters.prepend(b);
+  });
+  let visible = projects.map((_,i)=>i);
+  filters.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if(!b) return;
+    $$("#filters .chip").forEach(c => c.classList.toggle("on", c===b));
+    const k = b.dataset.k;
+    $$(".card").forEach(c => { c.style.opacity = 0; c.style.transform = "translateY(20px)"; });
+    setTimeout(() => {
+      visible = [];
+      $$(".card").forEach(c => {
+        const show = k==="all" || c.dataset.cat===k;
+        c.classList.toggle("hide", !show);
+        if(show){ visible.push(+c.dataset.i); requestAnimationFrame(() => { c.style.opacity = ""; c.style.transform = ""; c.classList.add("in"); }); }
+      });
+    }, 320);
+  });
+  $("#viewSw").addEventListener("click", e => {
+    const b = e.target.closest("button"); if(!b) return;
+    $$("#viewSw button").forEach(x => x.classList.toggle("on", x===b));
+    grid.classList.toggle("list", b.dataset.view==="list");
+  });
+  grid.addEventListener("mousemove", e => { grid.style.setProperty("--mx", e.clientX+"px"); grid.style.setProperty("--my", e.clientY+"px"); });
+
+  /* lightbox */
+  const lb = $("#lb"); let li = 0;
+  function openLb(i){
+    li = i; const p = projects[i];
+    const img = $("#lbImg"); img.style.opacity = 0;
+    img.onload = () => img.style.opacity = 1;
+    img.src = W(p.id,p.ext,1400,1400); img.alt = p.name;
+    $("#lbIdx").textContent = "Project P-" + pad(i+1);
+    $("#lbTitle").textContent = p.name; $("#lbLoc").textContent = p.loc; $("#lbType").textContent = p.type;
+    const pos = visible.indexOf(i);
+    $("#lbCount").textContent = pad(pos+1) + " / " + pad(visible.length);
+    lb.classList.add("open"); document.body.style.overflow = "hidden";
+  }
+  const step = d => { const pos = visible.indexOf(li); openLb(visible[(pos + d + visible.length) % visible.length]); };
+  const closeLb = () => { lb.classList.remove("open"); document.body.style.overflow = ""; };
+  grid.addEventListener("click", e => { const c = e.target.closest(".card"); if(c) openLb(+c.dataset.i); });
+  grid.addEventListener("keydown", e => { const c = e.target.closest(".card"); if(c && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); openLb(+c.dataset.i); } });
+  $("#lbClose").addEventListener("click", closeLb);
+  $("#lbEnq").addEventListener("click", () => { closeLb(); const t = projects[li].cat==="residential" ? "Residential" : "Commercial"; $$("#typePick .chip").forEach(c => { const on = c.textContent===t; c.classList.toggle("on", on); if(on) ptype = t; }); });
+  $("#lbPrev").addEventListener("click", () => step(-1));
+  $("#lbNext").addEventListener("click", () => step(1));
+  document.addEventListener("keydown", e => {
+    if(!lb.classList.contains("open")) return;
+    if(e.key==="Escape") closeLb(); if(e.key==="ArrowRight") step(1); if(e.key==="ArrowLeft") step(-1);
+  });
+  let tx = null;
+  lb.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
+  lb.addEventListener("touchend", e => { if(tx===null) return; const d = e.changedTouches[0].clientX - tx; if(Math.abs(d) > 50) step(d<0?1:-1); tx = null; });
+
+  /* accordion */
+  $$(".acc-item button").forEach(b => b.addEventListener("click", () => {
+    const it = b.parentElement, was = it.classList.contains("open");
+    $$(".acc-item").forEach(x => x.classList.remove("open"));
+    if(!was) it.classList.add("open");
+  }));
+
+  /* statement word reveal on scroll */
+  const st = $("#statement");
+  st.innerHTML = st.textContent.split(" ").map(w => `<span class="w">${w}</span>`).join(" ");
+  const ws = $$("#statement .w");
+
+  /* offices with live clocks */
+  const offices = [
+    {city:"London", tz:"Europe/London", coord:"51.5074° N · 0.1278° W", work:[1,2,3,4,5]},
+    {city:"Dubai", tz:"Asia/Dubai", coord:"25.2048° N · 55.2708° E", work:[1,2,3,4,5]},
+    {city:"Riyadh", tz:"Asia/Riyadh", coord:"24.7136° N · 46.6753° E", work:[0,1,2,3,4]}
+  ];
+  $("#officeList").innerHTML = offices.map((o,i) => `
+    <div class="office rv">
+      <div class="top"><span class="mono">O-${pad(i+1)}</span><span class="status mono" data-s="${i}"><i></i><em style="font-style:normal">—</em></span></div>
+      <div><h3>${o.city}</h3><div class="clock" data-c="${i}">--:--</div><p class="mono" style="margin-top:14px">${o.coord}</p></div>
+      <svg class="compass" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="60"/><line x1="100" y1="0" x2="100" y2="200"/><line x1="0" y1="100" x2="200" y2="100"/><line x1="30" y1="30" x2="170" y2="170"/><line x1="170" y1="30" x2="30" y2="170"/></svg>
+    </div>`).join("");
+  const dayMap = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  function tick(){
+    const now = new Date();
+    offices.forEach((o,i) => {
+      const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:o.tz,hour:"2-digit",minute:"2-digit",second:"2-digit",weekday:"short",hour12:false}).formatToParts(now).map(p=>[p.type,p.value]));
+      const h = +parts.hour % 24;
+      document.querySelector(`[data-c="${i}"]`).innerHTML = `${parts.hour}:${parts.minute}<small>${parts.second}</small>`;
+      const open = o.work.includes(dayMap[parts.weekday]) && h >= 9 && h < 18;
+      const s = document.querySelector(`[data-s="${i}"]`);
+      s.classList.toggle("open", open); s.querySelector("em").textContent = open ? "Studio open" : "Closed now";
+    });
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* contact form → mailto */
+  let ptype = "Residential";
+  $("#typePick").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if(!b) return;
+    $$("#typePick .chip").forEach(c => c.classList.toggle("on", c===b)); ptype = b.textContent;
+  });
+  $("#form").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("#fName").value.trim(), email = $("#fEmail").value.trim();
+    if(!name || !/^\S+@\S+\.\S+$/.test(email)){ $("#formNote").textContent = "Please add your name and a valid email."; $("#formNote").style.color = "var(--accent)"; return; }
+    const body = `Name: ${name}\nEmail: ${email}\nProject type: ${ptype}\nLocation: ${$("#fLoc").value.trim()}\n\n${$("#fMsg").value.trim()}`;
+    location.href = `mailto:info@knightandarcher.com?subject=${encodeURIComponent("New project enquiry — " + ptype)}&body=${encodeURIComponent(body)}`;
+    $("#formNote").style.color = ""; $("#formNote").textContent = "Thank you — your email app should open now.";
+  });
+
+  /* crosshair cursor */
+  const cross = $("#cross"), ch = cross.querySelector(".h"), cv = cross.querySelector(".v"), ct = cross.querySelector(".tag");
+  let mx = 0, my = 0, raf = 0;
+  document.addEventListener("mousemove", e => {
+    mx = e.clientX; my = e.clientY;
+    if(!raf) raf = requestAnimationFrame(() => {
+      ch.style.transform = `translateY(${my}px)`; cv.style.transform = `translateX(${mx}px)`;
+      ct.style.left = mx + "px"; ct.style.top = my + "px";
+      ct.textContent = `X ${String(Math.round(mx*10)).padStart(5,"0")} · Y ${String(Math.round((my+scrollY)*10)).padStart(5,"0")}`;
+      raf = 0;
+    });
+    const hot = e.target.closest("a,button,.card,input,textarea");
+    cross.classList.toggle("hot", !!hot);
+    cross.style.opacity = e.target.closest(".hero-visual,.grid.list") ? 0 : 1;
+  });
+  document.addEventListener("mouseleave", () => cross.style.opacity = 0);
+
+  /* scroll: header, progress, reveal, statement, active nav */
+  const header = $("#top"), prog = $("#progress");
+  const secs = ["work","studio","offices","contact"].map(id => document.getElementById(id));
+  function onScroll(){
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    header.classList.toggle("scrolled", y > 30);
+    prog.style.width = (max > 0 ? y / max * 100 : 0) + "%";
+    const r = st.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight*.85 - r.top) / (r.height + innerHeight*.4)));
+    const n = Math.round(p * ws.length); ws.forEach((w,i) => w.classList.toggle("lit", i < n));
+    let act = null; secs.forEach(s => { if(s.getBoundingClientRect().top < innerHeight*.4) act = s.id; });
+    $$("nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#"+act));
+  }
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }), {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+  $$(".rv").forEach(el => io.observe(el));
+  $("#toTop").addEventListener("click", e => { e.preventDefault(); scrollTo({top:0,behavior:"smooth"}); });
+})();
+</script>
+</body>
+</html>

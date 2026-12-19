@@ -1,2 +1,5 @@
-# knightandarcher
-Interactive website for Knight &amp; Archer — architecture &amp; interiors studio
+# Knight & Archer
+
+Interactive single-page site for Knight & Archer — architecture & interiors studio (London · Dubai · Riyadh).
+
+Static HTML/CSS/JS, deployed on Vercel.
