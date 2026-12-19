@@ -47,15 +47,6 @@ main,header,footer{position:relative;z-index:1}
 @keyframes fade{to{opacity:1}}
 body.ready .loader{opacity:0;visibility:hidden}
 
-/* crosshair cursor */
-.cross{position:fixed;inset:0;pointer-events:none;z-index:90;display:none}
-.cross .h,.cross .v{position:absolute;background:var(--ink);opacity:.1;transition:opacity .3s}
-.cross .h{left:0;right:0;height:1px;top:0}
-.cross .v{top:0;bottom:0;width:1px;left:0}
-.cross .tag{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--mute);white-space:nowrap;transform:translate(12px,10px)}
-.cross.hot .h,.cross.hot .v{opacity:.3}
-@media (pointer:fine){.cross{display:block}}
-
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);transition:background .4s,backdrop-filter .4s,padding .4s}
 header.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px var(--pad);border-bottom:1px solid var(--line)}
@@ -339,7 +330,6 @@ body.menu .mnav{clip-path:inset(0)}
 </div>
 <div class="grid-bg"></div>
 <div class="progress" id="progress"></div>
-<div class="cross" id="cross"><div class="h"></div><div class="v"></div><div class="tag"></div></div>
 
 <header id="top">
   <a href="#" class="brand" aria-label="Knight & Archer home">
@@ -707,23 +697,6 @@ body.menu .mnav{clip-path:inset(0)}
     location.href = `mailto:info@knightandarcher.com?subject=${encodeURIComponent("New project enquiry — " + ptype)}&body=${encodeURIComponent(body)}`;
     $("#formNote").style.color = ""; $("#formNote").textContent = "Thank you — your email app should open now.";
   });
-
-  /* crosshair cursor */
-  const cross = $("#cross"), ch = cross.querySelector(".h"), cv = cross.querySelector(".v"), ct = cross.querySelector(".tag");
-  let mx = 0, my = 0, raf = 0;
-  document.addEventListener("mousemove", e => {
-    mx = e.clientX; my = e.clientY;
-    if(!raf) raf = requestAnimationFrame(() => {
-      ch.style.transform = `translateY(${my}px)`; cv.style.transform = `translateX(${mx}px)`;
-      ct.style.left = mx + "px"; ct.style.top = my + "px";
-      ct.textContent = `X ${String(Math.round(mx*10)).padStart(5,"0")} · Y ${String(Math.round((my+scrollY)*10)).padStart(5,"0")}`;
-      raf = 0;
-    });
-    const hot = e.target.closest("a,button,.card,input,textarea");
-    cross.classList.toggle("hot", !!hot);
-    cross.style.opacity = e.target.closest(".hero-visual,.grid.list") ? 0 : 1;
-  });
-  document.addEventListener("mouseleave", () => cross.style.opacity = 0);
 
   /* scroll: header, progress, reveal, statement, active nav */
   const header = $("#top"), prog = $("#progress");
